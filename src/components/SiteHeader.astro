@@ -5,12 +5,16 @@ import { localizedPath, ui } from '../i18n';
 interface Props {
   locale: Locale;
   isHome?: boolean;
+  path?: string;
+  hasAlternates?: boolean;
 }
 
-const { locale, isHome = false } = Astro.props;
+const { locale, isHome = false, path = '', hasAlternates = false } = Astro.props;
 const copy = ui[locale];
 const homeHref = localizedPath(locale);
-const langHref = localizedPath(locale === 'zh' ? 'en' : 'zh');
+const other = locale === 'zh' ? 'en' : 'zh';
+// 有對照頁時，語言切換直接前往同一頁的鏡像版本。
+const langHref = hasAlternates ? localizedPath(other, path) : localizedPath(other);
 const navItems = copy.navItems.map((item) => {
   const href = item.href.startsWith('/') ? item.href : isHome ? item.href : `${homeHref}${item.href}`;
   return { href, label: item.label };

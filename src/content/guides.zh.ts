@@ -1,30 +1,23 @@
-import type { Faq } from './types';
-
-export type GuideSection = {
-  heading: string;
-  paragraphs: string[];
-  bullets?: string[];
-  table?: { head: string[]; rows: string[][] };
-};
-
-export type GuideArticle = {
-  slug: string;
-  title: string;
-  description: string;
-  breadcrumb: string;
-  kicker: string;
-  h1: string;
-  lead: string;
-  sections: GuideSection[];
-  tips: { title: string; text: string }[];
-  faqs: Faq[];
-  related: { href: string; label: string; note: string }[];
-  bodyNote: string;
-};
+import type { GuideArticle } from './types';
 
 export const guidesZh: GuideArticle[] = [
   {
     "slug": "food",
+    "path": "food",
+    "kind": "hub",
+    "children": [
+      { "href": "/food/pingtung-meatballs/", "tag": "肉圓", "title": "屏東夜市肉圓：蒸式肉圓與點餐確認", "text": "官方手冊列為必點定番；蒸式肉圓的找法、份量與點餐前要問的事。" },
+      { "href": "/food/chicken-rice/", "tag": "雞肉飯", "title": "屏東夜市雞肉飯", "text": "屏東市公所列為民族路代表小吃之一；座位、共食與配菜的確認方式。" },
+      { "href": "/food/shantou-hotpot/", "tag": "汕頭火鍋", "title": "屏東夜市汕頭火鍋", "text": "需要坐下來吃的一餐；候位、人數與返程時間怎麼一起算。" },
+      { "href": "/food/mushroom-pork-soup/", "tag": "香菇肉羹", "title": "屏東夜市香菇肉羹", "text": "羹湯的勾芡、配料與過敏詢問重點，外帶要先確認什麼。" },
+      { "href": "/food/aiyu-and-desserts/", "tag": "愛玉冰", "title": "屏東夜市愛玉冰與冰品甜品", "text": "官方列為必點之一；飯後甜品的份量、冰量與外帶安排。" },
+      { "href": "/food/late-night-food/", "tag": "宵夜", "title": "屏東夜市宵夜怎麼確認", "text": "官方街區標示與店家各自時段的差異，晚間與夜間要先問哪幾件事。" },
+      { "href": "/food/pingtung-night-markets/", "tag": "夜市名錄", "title": "屏東縣夜市名錄：各鄉鎮與營業日", "text": "依官方「屏東好好」名錄整理屏東市觀光夜市與各鄉鎮夜市的標示位置與營業日。" },
+      { "href": "/food/wandan-night-market/", "tag": "萬丹夜市", "title": "萬丹夜市：營業日與位置", "text": "官方名錄的萬丹夜市營業日與位置，並比較同鄉的新庄與社皮夜市。" },
+      { "href": "/food/vegetarian-and-dietary/", "tag": "飲食限制", "title": "屏東夜市素食與飲食限制", "text": "不能只看菜名判斷；湯底、餡料、醬料與共用器具都要逐店問。" },
+      { "href": "/food/eating-on-a-budget/", "tag": "預算", "title": "屏東夜市吃一餐的預算怎麼抓", "text": "官方沒有菜單價格；先看單價與份量，再依自己的預算決定。" },
+      { "href": "/food/first-visit-order/", "tag": "初訪", "title": "第一次去屏東夜市：從哪一碗開始", "text": "用官方必點類型當線索，先決定小吃試味還是坐下吃一餐。" }
+    ],
     "title": "屏東夜市美食指南：代表小吃與點餐確認",
     "description": "依屏東縣政府旅遊介紹認識蒸式肉圓、香菇肉羹、汕頭火鍋與愛玉冰；點餐、份量、過敏與攤商營業須逐店確認。",
     "breadcrumb": "必吃美食",
@@ -102,6 +95,19 @@ export const guidesZh: GuideArticle[] = [
   },
   {
     "slug": "transport",
+    "path": "transport",
+    "kind": "hub",
+    "children": [
+      { "href": "/transport/pingtung-station-walk/", "tag": "步行", "title": "屏東火車站到屏東夜市", "text": "車站與轉運站的官方地址、出口與無障礙設施，以及路線要怎麼查。" },
+      { "href": "/transport/parking-guide/", "tag": "停車", "title": "屏東夜市停車指南", "text": "縣府公告的公有路外停車場名稱、車格與費率整理，以及仍需現場確認的部分。" },
+      { "href": "/transport/from-kaohsiung/", "tag": "跨城", "title": "高雄到屏東夜市", "text": "台鐵、客運與高鐵轉乘的官方資訊，以及常見的路線誤解。" },
+      { "href": "/transport/thsr-zuoying-transfer/", "tag": "高鐵轉乘", "title": "高鐵左營站轉乘台鐵到屏東", "text": "官方頁面的左營站地址、營業時間與轉乘新左營站說明，以及未核實的班距。" },
+      { "href": "/transport/pingtung-city-bus/", "tag": "市區公車", "title": "屏東市區公車：32條路線", "text": "官方頁面整理的32條路線與2家業者分類，以及官方未提供的班次細節。" },
+      { "href": "/transport/pingtung-transfer-station/", "tag": "轉運站", "title": "屏東轉運站：地址與服務時間", "text": "屏東客運櫃台的光復路45號、電話與平假日服務時間，及查不到的月台細節。" },
+      { "href": "/transport/from-kaohsiung-airport/", "tag": "機場", "title": "高雄小港機場到屏東夜市", "text": "官方捷運、台鐵與客運資訊的轉乘方式，以及本站沒有核實的車程時間。" },
+      { "href": "/transport/scooter-and-bike/", "tag": "機車單車", "title": "屏東夜市機車與自行車", "text": "縣府公告的機車格與公共自行車官方資訊，夜市周邊停放仍須現場確認。" },
+      { "href": "/transport/drop-off-and-pickup/", "tag": "接送", "title": "屏東夜市接送與下客", "text": "官方沒有指定下客點；以道路交通法規與登記停車場說明怎麼合法停靠。" }
+    ],
     "title": "屏東夜市交通與停車：行前核對指南",
     "description": "屏東市民族路36號夜市交通規劃：確認車站出口、班次、合法停車與下客點，按實際起點和行動需求安排。",
     "breadcrumb": "交通與停車",
@@ -179,6 +185,14 @@ export const guidesZh: GuideArticle[] = [
   },
   {
     "slug": "hours",
+    "path": "hours",
+    "kind": "hub",
+    "children": [
+      { "href": "/visit/best-time-to-visit/", "tag": "時段", "title": "白天去還是晚上去？", "text": "用食物類型、人潮與返程條件決定時段，而不是只看一組營業時間。" },
+      { "href": "/visit/how-long-to-stay/", "tag": "停留時間", "title": "屏東夜市要逛多久？", "text": "官方沒有全體攤商班表；用食物類型、返程條件與行動需求自行估算。" },
+      { "href": "/visit/rainy-day-plan/", "tag": "雨天", "title": "屏東夜市雨天備案", "text": "官方已公開的市區室內景點與雨天調整方式，夜市端資訊官方查不到。" },
+      { "href": "/visit/accessibility-and-needs/", "tag": "無障礙", "title": "無障礙與特殊需求", "text": "車站端官方設施與縣府特殊需求交通資源，站外路段須現場確認。" }
+    ],
     "title": "屏東夜市營業時間：官方與地圖標示怎麼看",
     "description": "屏東夜市官方旅遊頁10:30–00:00與Google地圖24小時標示分別說明；區分街區、攤商、店休及雨天行前確認。",
     "breadcrumb": "營業時間",

@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuidePage from '../../components/GuidePage.astro';
+import { requireGuide } from '../../content/guides';
+import { guideJsonLd } from '../../lib/guideRoute';
+
+const guide = requireGuide('en', 'food');
+const jsonLd = guideJsonLd('en', guide);
+---
+
+<BaseLayout
+  locale="en"
+  path="food"
+  title={guide.title}
+  description={guide.description}
+  jsonLd={jsonLd}
+  alternates={['zh', 'en']}
+>
+  <GuidePage locale="en" guide={guide} />
+</BaseLayout>

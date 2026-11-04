@@ -79,7 +79,9 @@ export const ui = {
     ],
     guideTitle: 'Read next',
     guides: [
-      { href: '/en/', title: 'Pingtung Night Market guide', text: 'Overview, food list, hours and practical notes.' }
+      { href: '/en/food/', title: 'What to eat', text: 'The four snack types the official sources list, plus ordering and dietary checks.' },
+      { href: '/en/transport/', title: 'Getting there & parking', text: 'Station starts, services and lawful parking to confirm before you go.' },
+      { href: '/en/hours/', title: 'Opening hours & best time', text: 'Official and map hours read separately, with per-vendor checks.' }
     ],
     disclaimer:
       'An independent, unofficial travel guide. It is not affiliated with or endorsed by Pingtung County Government, Google, or the vendors of Pingtung Night Market. Hours, prices, transport and event details should always be confirmed on site or with official notices.',
@@ -90,6 +92,50 @@ export const ui = {
     breadcrumbHome: 'Home'
   }
 } as const;
+
+/** GuidePage 內固定文案；依語系切換，避免頁面出現混語。 */
+export type GuideUi = {
+  quickTips: string;
+  tipsTitle: string;
+  faqKicker: string;
+  faqTitle: string;
+  childKicker: string;
+  childTitle: string;
+  relatedKicker: string;
+  relatedTitle: string;
+  sourceKicker: string;
+  sourceTitle: string;
+  sourceNote: string;
+};
+
+export const guideUi: Record<Locale, GuideUi> = {
+  zh: {
+    quickTips: 'Quick tips',
+    tipsTitle: '走之前先記住這幾點',
+    faqKicker: 'FAQ',
+    faqTitle: '常見問題',
+    childKicker: '主題子頁',
+    childTitle: '這個主題下的所有指南',
+    relatedKicker: '延伸閱讀',
+    relatedTitle: '相關指南',
+    sourceKicker: '來源',
+    sourceTitle: '本頁引用的官方來源',
+    sourceNote: '外部連結將另開新視窗。'
+  },
+  en: {
+    quickTips: 'Quick tips',
+    tipsTitle: 'Things to remember before you go',
+    faqKicker: 'FAQ',
+    faqTitle: 'Frequently asked questions',
+    childKicker: 'Topic pages',
+    childTitle: 'All guides under this topic',
+    relatedKicker: 'Read next',
+    relatedTitle: 'Related guides',
+    sourceKicker: 'Sources',
+    sourceTitle: 'Official sources cited on this page',
+    sourceNote: 'External links open in a new tab.'
+  }
+};
 
 export function navItems(locale: Locale): NavItem[] {
   return [...ui[locale].navItems];

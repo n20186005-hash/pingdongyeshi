@@ -82,7 +82,7 @@ const robotsContent = noindex
   </head>
   <body>
     <div class="noise" aria-hidden="true"></div>
-    <SiteHeader locale={locale} isHome={isHome} />
+    <SiteHeader locale={locale} isHome={isHome} path={path} hasAlternates={alternates.length > 0} />
     <main id="top">
       <slot />
     </main>

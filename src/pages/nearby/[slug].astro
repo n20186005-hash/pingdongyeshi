@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuidePage from '../../components/GuidePage.astro';
+import type { GuideArticle } from '../../content/types';
+import { guideJsonLd, guideStaticPaths } from '../../lib/guideRoute';
+
+export const getStaticPaths = () => guideStaticPaths('zh', 'nearby');
+
+const { guide } = Astro.props as { guide: GuideArticle };
+const jsonLd = guideJsonLd('zh', guide);
+---
+
+<BaseLayout
+  locale="zh"
+  path={guide.path}
+  title={guide.title}
+  description={guide.description}
+  jsonLd={jsonLd}
+  alternates={['zh', 'en']}
+>
+  <GuidePage locale="zh" guide={guide} />
+</BaseLayout>
