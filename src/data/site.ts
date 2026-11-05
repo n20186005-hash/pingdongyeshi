@@ -49,21 +49,21 @@ export const ATTRACTION = {
     'https://www.google.com/maps/place/%E5%B1%8F%E4%B8%9C%E8%A7%82%E5%85%89%E5%A4%9C%E5%B8%82/data=!4m7!3m6!1s0x346e1784503cbaed:0x8549a3a6db254816!8m2!3d22.6698878!4d120.4898724!16s%2Fg%2F11b_2qfnfj'
   ],
   hero: {
-    src: '/images/market-hero.svg',
-    alt: '原創概念示意圖，非實景攝影 / Original conceptual illustration, not a photograph',
-    caption: '非屏東夜市實景，不代表特定攤商或料理 / Not an actual market view or a verified vendor or dish'
+    src: '/images/pingtung-night-market-hero.png',
+    alt: '屏東觀光夜市夜間街景與攤販 / Pingtung Night Market street and stalls at night',
+    caption: '屏東觀光夜市夜間實景 / Night view of Pingtung Night Market'
   },
   gallery: [
     {
-      src: '/images/market-lane.svg',
-      alt: '原創概念示意圖，非實景攝影 / Original conceptual illustration, not a photograph',
-      caption: '非屏東夜市實景，不代表特定攤商或料理 / Not an actual market view or a verified vendor or dish'
+      src: '/images/pingtung-night-market-street.png',
+      alt: '屏東觀光夜市攤位與街道實景 / Market stalls and lane at Pingtung Night Market',
+      caption: '夜市攤位與街道 / Market stalls and lane'
     },
     {
-      src: '/images/market-food.svg',
-      alt: '原創概念示意圖，非實景攝影 / Original conceptual illustration, not a photograph',
-      caption: '非屏東夜市實景，不代表特定攤商或料理 / Not an actual market view or a verified vendor or dish'
+      src: '/images/pingtung-night-market-wikitravel.jpg',
+      alt: '屏東觀光夜市夜間街景 / Night street view of Pingtung Night Market',
+      caption: '屏東夜市街景 / Pingtung Night Market street view'
     }
   ],
-  ogImage: '/images/market-hero.svg'
+  ogImage: '/images/pingtung-night-market-hero.png'
 } as const;

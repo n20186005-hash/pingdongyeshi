@@ -93,24 +93,24 @@ export const zhContent: GuideContent = {
     "moreLabel": "看完整必吃清單與點餐順序 →"
   },
   "photos": {
-    "kicker": "原創概念示意",
-    "title": "示意圖，不是現地照片",
-    "note": "三幅原創幾何示意，非實景攝影，用來呈現街區與飲食主題。",
+    "kicker": "夜市實景",
+    "title": "屏東觀光夜市實拍照片",
+    "note": "從夜間街景與攤位照片認識屏東觀光夜市；攤商與街景可能隨時間變化。",
     "items": [
       {
-        "src": "/images/market-hero.svg",
-        "alt": "原創概念圖：虛構街道、彩色店面與燈形；非屏東夜市實景攝影。",
-        "caption": "虛構街道與燈形示意，非屏東夜市實景。"
+        "src": "/images/pingtung-night-market-hero.png",
+        "alt": "屏東觀光夜市夜間人潮、店面與攤販實景。",
+        "caption": "屏東觀光夜市夜間街景。"
       },
       {
-        "src": "/images/market-lane.svg",
-        "alt": "原創概念圖：幾何店面與街道圖案；非現地配置或特定攤商。",
-        "caption": "幾何店面示意，不對應特定攤商或現地配置。"
+        "src": "/images/pingtung-night-market-street.png",
+        "alt": "屏東觀光夜市攤位與街道實景。",
+        "caption": "夜市街道與攤位。"
       },
       {
-        "src": "/images/market-food.svg",
-        "alt": "原創概念圖：碗與蒸氣的幾何圖案；非料理攝影，不代表已核實菜色。",
-        "caption": "碗與蒸氣示意，非攝影，也不代表特定料理。"
+        "src": "/images/pingtung-night-market-wikitravel.jpg",
+        "alt": "屏東觀光夜市夜間街景與行人。",
+        "caption": "屏東夜市另一處夜間街景。"
       }
     ]
   },

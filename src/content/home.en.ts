@@ -93,24 +93,24 @@ export const enContent: GuideContent = {
     "moreLabel": "More visit questions ↓"
   },
   "photos": {
-    "kicker": "Conceptual illustrations",
-    "title": "Illustrations, not photographs",
-    "note": "Three original geometric illustrations introduce street and food themes, not photographs of the site.",
+    "kicker": "Market photography",
+    "title": "Real photos of Pingtung Night Market",
+    "note": "Photos show night streets and stalls at Pingtung Night Market; vendors and surroundings may change over time.",
     "items": [
       {
-        "src": "/images/market-hero.svg",
-        "alt": "Original concept: invented street, colourful storefronts and lights; not a photograph of Pingtung Night Market.",
-        "caption": "Invented street and lights: a concept, not a Pingtung photograph."
+        "src": "/images/pingtung-night-market-hero.png",
+        "alt": "Real night street scene with visitors, shops and stalls at Pingtung Night Market.",
+        "caption": "Night street scene at Pingtung Night Market."
       },
       {
-        "src": "/images/market-lane.svg",
-        "alt": "Original concept: geometric storefront and street shapes, not a real layout or a specific vendor.",
-        "caption": "Geometric storefronts: no specific vendor or real layout is depicted."
+        "src": "/images/pingtung-night-market-street.png",
+        "alt": "Real stalls and a lane at Pingtung Night Market.",
+        "caption": "Market stalls and lane."
       },
       {
-        "src": "/images/market-food.svg",
-        "alt": "Original concept: geometric bowls and steam, not food photography or a verified dish.",
-        "caption": "Bowls and steam: an illustration, not food photography or a verified dish."
+        "src": "/images/pingtung-night-market-wikitravel.jpg",
+        "alt": "Another night street view with pedestrians at Pingtung Night Market.",
+        "caption": "Another night street scene at Pingtung Night Market."
       }
     ]
   },
