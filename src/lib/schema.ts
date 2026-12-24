@@ -86,6 +86,6 @@ export function organizationSchema() {
     '@id': ORGANIZATION_ID,
     name: 'pingdongyeshi.com',
     url: SITE_URL,
-    description: '獨立、非官方、非營利的屏東觀光夜市旅遊科普指南'
+    description: '獨立、非官方的屏東觀光夜市旅遊科普指南'
   };
 }
