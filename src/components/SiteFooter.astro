@@ -5,9 +5,11 @@ import { guideLinks, localizedPath, ui } from '../i18n';
 
 interface Props {
   locale: Locale;
+  isHome?: boolean;
+  analytics?: boolean;
 }
 
-const { locale } = Astro.props;
+const { locale, isHome = false, analytics = true } = Astro.props;
 const copy = ui[locale];
 const guides = guideLinks(locale);
 const homeHref = localizedPath(locale);
@@ -32,12 +34,23 @@ const homeHref = localizedPath(locale);
       <p class="kicker">{copy.footerLinksTitle}</p>
       <ul class="mt-3 space-y-2 text-sm">
         <li><a class="text-[#a1978a] underline underline-offset-4 hover:text-[#ffb20f]" href={homeHref}>{copy.home}</a></li>
+        {isHome && (
+          <li><a class="text-[#a1978a] underline underline-offset-4 hover:text-[#ffb20f]" href={localizedPath(locale, 'travel-map')}>{locale === 'zh' ? '屏東旅遊地圖' : 'Pingtung travel map'}</a></li>
+        )}
         {guides.map((guide) => (
           <li><a class="text-[#a1978a] underline underline-offset-4 hover:text-[#ffb20f]" href={guide.href}>{guide.title}</a></li>
         ))}
       </ul>
       <p class="mt-6 text-xs text-[#8f8171]">{disclosures[locale].checked}</p>
-      <p class="mt-4 text-xs text-[#8f8171]">{disclosures[locale].privacy} <a href="https://policies.google.com/privacy" class="underline">Google</a> · <a href="https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/" class="underline">Cloudflare</a></p>
+      {analytics ? (
+        <p class="mt-4 text-xs text-[#8f8171]">{disclosures[locale].privacy} <a href="https://policies.google.com/privacy" class="underline">Google</a> · <a href="https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/" class="underline">Cloudflare</a></p>
+      ) : (
+        <p class="mt-4 text-xs text-[#8f8171]">
+          {locale === 'zh'
+            ? '本頁以站內圖形顯示路線，未載入 Google Analytics 或外部地圖。點選 Google 地圖或其他外部連結後，由該服務處理資料。本站的離線功能可能把已載入的頁面存於此瀏覽器。'
+            : 'This page uses a local map illustration and does not load Google Analytics or an external map. If you open Google Maps or another external link, that provider handles your data. The site’s offline feature may store pages you load in this browser.'}
+        </p>
+      )}
       <a href="/CREDITS.txt" class="mt-4 block text-sm underline">{locale === 'en' ? 'Original illustration credits' : '原創示意圖說明與授權'}</a>
     </div>
   </div>

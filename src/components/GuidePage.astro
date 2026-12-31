@@ -1,6 +1,7 @@
 ---
 import type { Locale } from '../data/site';
 import type { GuideArticle } from '../content/types';
+import { mapGuidePaths, mapPath } from '../content/pingtung-map';
 import { guideUi, localizedPath, ui } from '../i18n';
 import { guideHref } from '../lib/guideRoute';
 
@@ -12,6 +13,7 @@ interface Props {
 const { locale, guide } = Astro.props;
 const copy = guideUi[locale];
 const homeHref = localizedPath(locale);
+const showTravelMap = guide.path.startsWith('itineraries/') || mapGuidePaths.has(guide.path);
 const hubHref = guide.hubHref && guide.hubLabel ? guideHref(locale, guide.hubHref) : undefined;
 ---
 
@@ -34,6 +36,13 @@ const hubHref = guide.hubHref && guide.hubLabel ? guideHref(locale, guide.hubHre
       <p class="kicker">{guide.kicker}</p>
       <h1 class="display mt-2 text-5xl font-black text-[#fff3cf] md:text-6xl">{guide.h1}</h1>
       <p class="mt-6 max-w-3xl text-lg text-[#cfc0ae]">{guide.lead}</p>
+      {showTravelMap && (
+        <p class="mt-5">
+          <a class="font-bold text-[#ffb20f] underline underline-offset-4" href={localizedPath(locale, mapPath)}>
+            {locale === 'zh' ? '看屏東旅遊地圖與五條路線' : 'Explore the Pingtung travel map and five routes'}
+          </a>
+        </p>
+      )}
     </div>
   </section>
 

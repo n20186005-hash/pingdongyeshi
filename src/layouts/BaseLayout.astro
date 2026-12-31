@@ -15,9 +15,10 @@ interface Props {
   noindex?: boolean;
   alternates?: Locale[];
   isHome?: boolean;
+  analytics?: boolean;
 }
 
-const { locale, path = '', title, description, jsonLd, ogImage, noindex = false, alternates = [], isHome = false } =
+const { locale, path = '', title, description, jsonLd, ogImage, noindex = false, alternates = [], isHome = false, analytics = true } =
   Astro.props;
 
 const canonical = absoluteUrl(locale, path);
@@ -75,13 +76,17 @@ const robotsContent = noindex
       <script type="application/ld+json" is:inline set:html={JSON.stringify(item)}></script>
     ))}
 
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-HXM22WWPKP');
-    </script>
+    {analytics && (
+      <>
+        <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-HXM22WWPKP');
+        </script>
+      </>
+    )}
   </head>
   <body>
     <div class="noise" aria-hidden="true"></div>
@@ -89,7 +94,7 @@ const robotsContent = noindex
     <main id="top">
       <slot />
     </main>
-    <SiteFooter locale={locale} />
+    <SiteFooter locale={locale} isHome={isHome} analytics={analytics} />
     <script is:inline>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => { if (location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {}); });
