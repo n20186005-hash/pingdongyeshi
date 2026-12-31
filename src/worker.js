@@ -1,7 +1,9 @@
 const origin = 'https://pingdongyeshi.com';
+const travelMapRoutes = new Set(['/travel-map/', '/en/travel-map/']);
 const routes = new Set([
   '/',
   '/en/',
+  ...travelMapRoutes,
   // 主題總頁
   '/food/',
   '/transport/',
@@ -105,7 +107,17 @@ export default {
     if (routes.has(clean) && clean !== u.pathname) return new Response(null, { status: 308, headers: { Location: clean + u.search } });
     const response = await env.ASSETS.fetch(request);
     const errorAlias = /^\/(?:en\/)?404(?:\.html|\/)?$/.test(u.pathname);
-    if (response.status !== 404 && !errorAlias) return request.method === 'HEAD' ? new Response(null, response) : response;
+    if (response.status !== 404 && !errorAlias) {
+      const body = request.method === 'HEAD' ? null : response.body;
+      if (travelMapRoutes.has(u.pathname) && response.ok) {
+        // Keep Cloudflare from automatically injecting a Web Analytics beacon on these pages.
+        const headers = new Headers(response.headers);
+        const cacheControl = headers.get('Cache-Control');
+        headers.set('Cache-Control', cacheControl ? `${cacheControl}, no-transform` : 'public, no-transform');
+        return new Response(body, { status: response.status, statusText: response.statusText, headers });
+      }
+      return request.method === 'HEAD' ? new Response(null, response) : response;
+    }
     // Fetch the canonical asset path, not /404.html: ASSETS can redirect file aliases.
     const error = await env.ASSETS.fetch(new Request(new URL('/404', u), { method: 'GET' }));
     const raw = error.status >= 300 && error.status < 400 ? '' : await error.text();
